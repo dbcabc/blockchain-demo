@@ -1,9 +1,31 @@
 extends layout
 
 block content
+  style.
+    .xc-hash-intro { max-width: 780px; font-size: 17px; line-height: 1.6; margin-bottom: 24px; }
+    .xc-hash-intro strong { background: var(--c-yellow); padding: 0 4px; }
+    .xc-manual { margin: 48px 0 24px; }
+    .xc-manual h2 { font-size: 26px; margin-bottom: 6px; }
+    .xc-manual > p { max-width: 780px; font-size: 16px; line-height: 1.6; margin-bottom: 20px; }
+    .xc-manual-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 24px; }
+    @media (max-width: 520px) { .xc-manual-grid { grid-template-columns: 1fr; } }
+    .xc-manual figure { margin: 0; background: #fff; border: 1px solid var(--c-navy); border-radius: var(--radius-lg); box-shadow: var(--shadow-hard); padding: 12px 16px 16px; }
+    .xc-manual img { width: 100%; height: auto; display: block; }
+    .xc-manual figcaption { font-size: 15px; line-height: 1.5; margin-top: 8px; }
+    .xc-manual figcaption strong { display: block; font-family: var(--font-display); text-transform: uppercase; font-size: 16px; margin-bottom: 2px; }
+    .xc-hash-next { display: block; border: 1px solid var(--c-navy); border-radius: var(--radius-lg); box-shadow: var(--shadow-hard); background: var(--c-lilac); padding: 20px 24px; color: var(--c-navy); text-decoration: none; max-width: 780px; margin-top: 32px; }
+    .xc-hash-next:hover, .xc-hash-next:focus { color: var(--c-navy); text-decoration: none; background: var(--c-green); }
+    .xc-hash-next strong { font-family: var(--font-display); text-transform: uppercase; font-size: 20px; display: block; margin-bottom: 4px; }
+
   .container
 
     h1 SHA256 #{__('Hash')}
+    p.xc-hash-intro
+      | Une <strong>fonction de hash</strong> est une sorte de machine : on y met n’importe quelle donnée
+      | (un mot, un texte, un fichier entier) et elle en ressort une <strong>empreinte</strong> courte, toujours de la même taille.
+      | Avec SHA-256, l’empreinte fait 64 caractères. Comme une empreinte digitale, elle identifie la donnée
+      | sans la contenir : la même donnée donne toujours la même empreinte, et la moindre modification donne une empreinte complètement différente.
+      | Essaie ci-dessous : tape un texte et regarde son hash changer.
     .well#well1
       form.form-horizontal
 
@@ -16,6 +38,40 @@ block content
           label.col-sm-2.control-label(for='hash') #{__('Hash')}:
           .col-sm-10
             input#hash.form-control(type='text', disabled)
+
+    section.xc-manual
+      h2 Mode d’emploi d’une fonction de hash
+      p Cinq règles à retenir, illustrées comme une notice de montage.
+      .xc-manual-grid
+        figure
+          img(src='/images/hash/1-principe.svg', alt='Une personne met un texte dans la machine SHA-256, qui sort une empreinte de 64 caractères')
+          figcaption
+            strong 1. Le principe
+            | On donne une donnée à la machine, elle rend une empreinte de 64 caractères.
+        figure
+          img(src='/images/hash/2-deterministe.svg', alt='Le même texte Bonjour passé deux fois donne deux fois la même empreinte')
+          figcaption
+            strong 2. Toujours le même résultat
+            | La même donnée donne toujours la même empreinte, sur n’importe quel ordinateur.
+        figure
+          img(src='/images/hash/3-avalanche.svg', alt='Bonjour et bonjour donnent deux empreintes totalement différentes')
+          figcaption
+            strong 3. Le moindre changement se voit
+            | Une seule lettre modifiée (B devient b) et l’empreinte n’a plus rien à voir. C’est l’« effet avalanche ».
+        figure
+          img(src='/images/hash/4-sens-unique.svg', alt='On ne peut pas retrouver le texte à partir de son empreinte')
+          figcaption
+            strong 4. À sens unique
+            | Impossible de retrouver la donnée d’origine à partir de l’empreinte. On peut seulement vérifier qu’une donnée correspond.
+        figure
+          img(src='/images/hash/5-taille-fixe.svg', alt='Un livre entier et un seul mot donnent des empreintes de même longueur')
+          figcaption
+            strong 5. Toujours la même taille
+            | Un livre entier ou un seul mot : l’empreinte fait toujours 64 caractères. Pratique pour comparer des registres énormes en un coup d’œil.
+
+      a.xc-hash-next(href='/block')
+        strong Étape suivante : le bloc →
+        | On regroupe des données dans un bloc, et son hash devient sa signature.
 
   script.
     function getText(block, chain) {

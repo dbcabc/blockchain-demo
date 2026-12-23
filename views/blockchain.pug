@@ -3,7 +3,12 @@ extends layout
 block content
   .container-fluid
     h1 #{__('Blockchain')}
-    .row.row-horizon
+    p.xc-chain-intro
+      | Chaque bloc recopie le hash du bloc précédent dans son champ « #{__('Prev')} » : c’est <strong>le maillon qui les relie</strong>.
+      | Le petit motif est dessiné à partir du hash : <strong>même motif, même hash</strong>. Si le hash change, le motif change aussi.
+      | <a href="/registre#du-cahier-aux-blocs">Revoir le passage du cahier papier aux blocs</a>
+    p.xc-chain-status(role='status')
+    .row.row-horizon.xc-chain
       - var blocks = []
       - blocks.push({block: 1, chain: 1, nonce: 11316, previous: '0000000000000000000000000000000000000000000000000000000000000000'})
       - blocks.push({block: 2, chain: 1, nonce: 35230, previous: '000015783b764259d382017d91a36d206d0600e2cbb3567748f46a33fe9297cf'})
@@ -14,6 +19,9 @@ block content
         .col-xs-7
           include includes/block
 
+  script(src='/javascripts/chain-links.js')
+  script(src='/javascripts/fingerprint.js')
+  script(src='/javascripts/mining.js')
   script.
     $(function() {
       setup(1, 1);
@@ -21,6 +29,12 @@ block content
       setup(3, 1);
       setup(4, 1);
       setup(5, 1);
+      drawChain($('.xc-chain')[0], 1, 5, function(broken) {
+        var text = 'Chaîne intacte : modifie un bloc pour voir ce qui se passe.';
+        if (broken === 5) text = 'Bloc 5 invalide : il faut le miner à nouveau.';
+        else if (broken) text = 'Chaîne rompue à partir du bloc ' + broken + ' : il faut le miner à nouveau, puis tous les suivants.';
+        $('.xc-chain-status').text(text).toggleClass('xc-status-broken', broken > 0);
+      });
     });
 
     function getText(block, chain) {
@@ -31,17 +45,10 @@ block content
     }
 
     function setup(block, chain) {
+      setupFingerprints(block, chain);
+      setupMining(block, chain);
       updateHash(block, chain);
       $('#block'+block+'chain'+chain+'number').bind('input propertychange', function() { updateChain(block, chain); });
       $('#block'+block+'chain'+chain+'nonce').bind('input propertychange', function() { updateChain(block, chain); });
       $('#block'+block+'chain'+chain+'data').bind('input propertychange', function() { updateChain(block, chain); });
-      $('#block'+block+'chain'+chain+'mineButton').click(function(e) {
-          e.preventDefault();
-          var l = Ladda.create(this);
-          l.start();
-          setTimeout(function() {
-              mine(block, chain, true);
-              l.stop();
-            }, 250); // give UI time to update
-        });
     }

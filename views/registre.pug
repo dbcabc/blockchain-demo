@@ -1,0 +1,237 @@
+extends layout
+
+block content
+  style.
+    .xc-ledger-intro { max-width: 760px; font-size: 17px; line-height: 1.6; margin-bottom: 28px; }
+    .xc-ledger-section { margin: 40px 0; }
+    .xc-ledger-section h2 { font-size: 26px; margin-bottom: 12px; }
+    .xc-ledger-section > p { max-width: 760px; font-size: 16px; line-height: 1.6; }
+    .xc-hint { display: inline-block; background: var(--c-yellow); border: 1px solid var(--c-navy); border-radius: var(--radius); padding: 6px 12px; margin: 6px 0 16px; font-size: 14px; }
+    .xc-ledger { background: #fff; border: 1px solid var(--c-navy); border-radius: var(--radius-lg); box-shadow: var(--shadow-hard); padding: 16px; margin-bottom: 16px; }
+    .xc-ledger h4 { margin: 0 0 12px; font-size: 16px; }
+    .xc-ledger table { width: 100%; font-family: var(--font-mono); font-size: 14px; }
+    .xc-ledger th { font-family: var(--font-sans); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; padding: 6px 4px; border-bottom: 1px solid var(--c-navy); }
+    .xc-ledger td { padding: 4px; }
+    .xc-ledger td input { width: 100%; font-family: var(--font-mono); font-size: 14px; border: 1px solid transparent; border-radius: 6px; padding: 4px 6px; background: var(--c-cream); }
+    .xc-ledger td input:focus { outline: none; border-color: var(--c-blue); background: #fff; }
+    .xc-ledger tr.xc-diff td input { background: var(--c-error); color: var(--c-error-ink); }
+    .xc-ledger.xc-ledger-diff { background: var(--c-error); }
+    .xc-ledger.xc-ledger-ok { background: var(--c-mint); }
+    .xc-balances { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .xc-balance { border: 1px solid var(--c-navy); border-radius: 999px; padding: 4px 12px; font-family: var(--font-mono); font-size: 13px; background: var(--c-mint); }
+    .xc-balance.xc-neg { background: var(--c-error); color: var(--c-error-ink); }
+    .xc-verdict { font-weight: 600; margin-top: 8px; }
+    .xc-next { display: block; border: 1px solid var(--c-navy); border-radius: var(--radius-lg); box-shadow: var(--shadow-hard); background: var(--c-lilac); padding: 20px 24px; color: var(--c-navy); text-decoration: none; max-width: 760px; }
+    .xc-next:hover, .xc-next:focus { color: var(--c-navy); text-decoration: none; background: var(--c-green); }
+    .xc-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 8px 0 12px; }
+    .xc-gallery figure { margin: 0; }
+    @media (max-width: 900px) { .xc-gallery { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .xc-gallery { grid-template-columns: 1fr; } }
+    .xc-gallery img { width: 100%; height: auto; display: block; border: 2px solid var(--c-navy); border-radius: var(--radius-lg); box-shadow: var(--shadow-hard); overflow: hidden; }
+    .xc-gallery figcaption { margin-top: 10px; font-size: 14px; line-height: 1.4; }
+    .xc-gallery figcaption strong { display: block; font-size: 15px; }
+    .xc-next strong { font-family: var(--font-display); text-transform: uppercase; font-size: 20px; display: block; margin-bottom: 4px; }
+
+  .container
+    span.xc-eyebrow Étape 00
+    h1 Qu’est-ce qu’un registre ?
+    p.xc-ledger-intro
+      | Un registre est simplement une liste d’écritures, dans l’ordre où elles se produisent :
+      | qui envoie, à qui, combien. C’est le cahier de comptes d’un commerçant, le relevé d’une banque
+      | ou le cadastre d’une commune. Les soldes de chacun se déduisent de cette liste.
+
+    section.xc-ledger-section
+      h2 Des registres partout
+      p
+        | Depuis des siècles, on tient des registres pour garder une trace fiable de ce qui s’est passé.
+        | Ils ont tous la même forme : des lignes ajoutées les unes après les autres.
+      .xc-gallery
+        figure
+          img(src='/images/registres/naissances.svg', alt='Exemple de registre : naissances', loading='lazy')
+          figcaption
+            strong Naissances
+            | L’état civil note chaque naissance : date, nom, lieu.
+        figure
+          img(src='/images/registres/deces.svg', alt='Exemple de registre : décès', loading='lazy')
+          figcaption
+            strong Décès
+            | Le même état civil consigne aussi chaque décès.
+        figure
+          img(src='/images/registres/bibliotheque.svg', alt='Exemple de registre : bibliothèque', loading='lazy')
+          figcaption
+            strong Bibliothèque
+            | Qui a emprunté quel livre, et quand le rendre.
+        figure
+          img(src='/images/registres/commerce.svg', alt='Exemple de registre : commerce', loading='lazy')
+          figcaption
+            strong Commerce
+            | Le commerçant note chaque vente et son montant.
+        figure
+          img(src='/images/registres/inventaire.svg', alt='Exemple de registre : inventaire', loading='lazy')
+          figcaption
+            strong Inventaire
+            | Les entrées et sorties de stock, article par article.
+        figure
+          img(src='/images/registres/comptabilite.svg', alt='Exemple de registre : comptabilité', loading='lazy')
+          figcaption
+            strong Comptabilité
+            | Chaque dépense (débit) et chaque recette (crédit).
+
+    //- 1. Un registre unique
+    section.xc-ledger-section
+      h2 1. Un registre tenu par une seule personne
+      p
+        | Voici le registre d’un petit groupe d’amis. Chacun part avec 100 €. Les soldes sont recalculés
+        | à partir des écritures.
+      span.xc-hint Essaie de modifier un montant passé : rien ne t’en empêche, et personne ne le remarque.
+      .row
+        .col-md-8
+          .xc-ledger#ledger-single
+            h4 Registre (tenu par la banque)
+            table
+              thead
+                tr
+                  th #
+                  th De
+                  th À
+                  th Montant (€)
+              tbody
+            .xc-balances
+      p
+        | Celui qui tient le registre a tout pouvoir : il peut effacer une ligne, changer un montant ou
+        | se tromper, et les autres doivent lui faire confiance.
+
+    //- 2. Un registre partagé
+    section.xc-ledger-section
+      h2 2. Un registre partagé
+      p
+        | Idée : au lieu d’un seul registre, chaque participant en garde une copie identique.
+        | Si quelqu’un modifie sa copie, elle ne correspond plus à celle des autres et la fraude devient visible.
+      span.xc-hint Modifie une ligne dans l’une des copies : elle passe en rouge face à la majorité.
+      .row#ledger-copies
+      button.btn.btn-primary#reset-copies(type='button') Réinitialiser les copies
+      p(style='margin-top:16px')
+        | Comparer les copies ligne par ligne fonctionne avec quatre écritures, mais pas avec des millions.
+        | Il faut un moyen de résumer tout un registre en une courte empreinte, facile à comparer.
+
+    //- 3. Du papier aux blocs
+    section.xc-ledger-section#du-cahier-aux-blocs
+      h2 3. Du cahier aux blocs
+      p
+        | Une blockchain est un registre dont on a relié les pages entre elles.
+        | Avance étape par étape pour voir le cahier se transformer.
+      .p2b
+        .p2b-scene
+        .p2b-bar
+          p.p2b-caption(aria-live='polite')
+            strong
+            span
+          .p2b-controls
+            .p2b-dots
+            button.btn.btn-default.p2b-prev(type='button') Précédent
+            button.btn.btn-primary.p2b-next(type='button') Suivant
+
+    //- 4. Suite
+    section.xc-ledger-section
+      a.xc-next(href='/hash')
+        strong Étape suivante : le hash →
+        | Une empreinte numérique qui change dès qu’on modifie la moindre donnée.
+
+  script(src='/javascripts/fingerprint.js')
+  script(src='/javascripts/paper-to-blocks.js')
+  script.
+    setupPaperToBlocks($('.p2b')[0]);
+
+  script.
+    (function() {
+      var PEOPLE = ['Alice', 'Bob', 'Chloé', 'David'];
+      var START = 100;
+      var INITIAL = [
+        { from: 'Alice', to: 'Bob',   amount: 20 },
+        { from: 'Bob',   to: 'Chloé', amount: 35 },
+        { from: 'Chloé', to: 'David', amount: 10 },
+        { from: 'David', to: 'Alice', amount: 15 }
+      ];
+
+      function clone(rows) { return rows.map(function(r) { return { from: r.from, to: r.to, amount: r.amount }; }); }
+
+      function balances(rows) {
+        var b = {};
+        PEOPLE.forEach(function(p) { b[p] = START; });
+        rows.forEach(function(r) {
+          var a = parseFloat(r.amount) || 0;
+          if (r.from in b) b[r.from] -= a;
+          if (r.to in b) b[r.to] += a;
+        });
+        return b;
+      }
+
+      function renderBalances($box, rows) {
+        var b = balances(rows);
+        var $wrap = $box.find('.xc-balances').empty();
+        PEOPLE.forEach(function(p) {
+          $('<span class="xc-balance">').toggleClass('xc-neg', b[p] < 0)
+            .text(p + ' : ' + b[p] + ' €').appendTo($wrap);
+        });
+      }
+
+      function input(value, onChange) {
+        return $('<input type="text">').val(value).on('input', function() { onChange($(this).val()); });
+      }
+
+      function renderTable($box, rows, onChange) {
+        var $tbody = $box.find('tbody').empty();
+        rows.forEach(function(r, i) {
+          var $tr = $('<tr>').append($('<td>').text(i + 1));
+          ['from', 'to', 'amount'].forEach(function(k) {
+            $tr.append($('<td>').append(input(r[k], function(v) { r[k] = v; onChange(); })));
+          });
+          $tbody.append($tr);
+        });
+      }
+
+      // 1. Registre unique
+      var single = clone(INITIAL);
+      var $single = $('#ledger-single');
+      renderTable($single, single, function() { renderBalances($single, single); });
+      renderBalances($single, single);
+
+      // 2. Copies partagées
+      var NAMES = ['Copie de Alice', 'Copie de Bob', 'Copie de Chloé'];
+      var copies;
+
+      function rowKey(r) { return [r.from, r.to, String(r.amount)].join('|'); }
+
+      function compare() {
+        $('#ledger-copies .xc-ledger').each(function(c) {
+          var $box = $(this), mine = copies[c], diff = false;
+          $box.find('tbody tr').each(function(i) {
+            var votes = 0, key = rowKey(mine[i]);
+            copies.forEach(function(other) { if (rowKey(other[i]) === key) votes++; });
+            var isDiff = votes <= copies.length / 2;
+            $(this).toggleClass('xc-diff', isDiff);
+            if (isDiff) diff = true;
+          });
+          $box.toggleClass('xc-ledger-diff', diff).toggleClass('xc-ledger-ok', !diff);
+          $box.find('.xc-verdict').text(diff ? 'Ne correspond pas à la majorité' : 'Conforme à la majorité');
+          renderBalances($box, mine);
+        });
+      }
+
+      function buildCopies() {
+        copies = NAMES.map(function() { return clone(INITIAL); });
+        var $row = $('#ledger-copies').empty();
+        copies.forEach(function(rows, c) {
+          var $box = $('<div class="xc-ledger">')
+            .append($('<h4>').text(NAMES[c]))
+            .append('<table><thead><tr><th>#</th><th>De</th><th>À</th><th>€</th></tr></thead><tbody></tbody></table>')
+            .append('<div class="xc-balances"></div><div class="xc-verdict"></div>');
+          $('<div class="col-md-4">').append($box).appendTo($row);
+          renderTable($box, rows, compare);
+        });
+        compare();
+      }
+
+      $('#reset-copies').on('click', buildCopies);
+      buildCopies();
+    })();

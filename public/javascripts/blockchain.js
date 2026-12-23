@@ -50,6 +50,7 @@ function updateState(block, chain) {
   else {
       $('#block'+block+'chain'+chain+'well').removeClass('well-success').addClass('well-error');
   }
+  if (window.onHashChange) onHashChange(block, chain); // see mining.js
 }
 
 function updateHash(block, chain) {

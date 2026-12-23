@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="Emprunts de bibliothèque">
+<rect width="400" height="300" fill="#fdfbf3"/>
+<text x="200.0" y="38" text-anchor="middle" font-family="Georgia, serif" font-size="20" font-weight="bold" fill="#070037">Emprunts de bibliothèque</text>
+<text x="46" y="70" font-family="Georgia, serif" font-size="13" font-style="italic" fill="#0a4dc0">Livre</text>
+<text x="202.4" y="70" font-family="Georgia, serif" font-size="13" font-style="italic" fill="#0a4dc0">Lecteur</text>
+<text x="304.4" y="70" font-family="Georgia, serif" font-size="13" font-style="italic" fill="#0a4dc0">Retour</text>
+<line x1="20" y1="78" x2="380" y2="78" stroke="#070037" stroke-width="1.5"/>
+<line x1="196.4" y1="54" x2="196.4" y2="280" stroke="#ddcaff" stroke-width="1"/>
+<line x1="298.4" y1="54" x2="298.4" y2="280" stroke="#ddcaff" stroke-width="1"/>
+<line x1="34" y1="54" x2="34" y2="280" stroke="#e05a5a" stroke-width="1.2"/>
+<line x1="20" y1="116" x2="380" y2="116" stroke="#c9d6f2" stroke-width="1"/>
+<text x="28" y="104" text-anchor="end" font-family="Georgia, serif" font-size="11" fill="#8a8aa0">1</text>
+<text x="46" y="104" font-family="'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive" font-size="15" fill="#1c2a6b">Les Misérables</text>
+<text x="202.4" y="104" font-family="'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive" font-size="15" fill="#1c2a6b">A. Dupont</text>
+<text x="304.4" y="104" font-family="'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive" font-size="15" fill="#1c2a6b">12/10</text>
+<line x1="20" y1="154" x2="380" y2="154" stroke="#c9d6f2" stroke-width="1"/>
+<text x="28" y="142" text-anchor="end" font-family="Georgia, serif" font-size="11" fill="#8a8aa0">2</text>
+<text x="46" y="142" font-family="'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive" font-size="15" fill="#1c2a6b">Le Petit Prince</text>
+<text x="202.4" y="142" font-family="'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive" font-size="15" fill="#1c2a6b">C. Morel</text>
+<text x="304.4" y="142" font-family="'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive" font-size="15" fill="#1c2a6b">15/10</text>
+<line x1="20" y1="192" x2="380" y2="192" stroke="#c9d6f2" stroke-width="1"/>
+<text x="28" y="180" text-anchor="end" font-family="Georgia, serif" font-size="11" fill="#8a8aa0">3</text>
+<text x="46" y="180" font-family="'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive" font-size="15" fill="#1c2a6b">Germinal</text>
+<text x="202.4" y="180" font-family="'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive" font-size="15" fill="#1c2a6b">L. Simon</text>
+<text x="304.4" y="180" font-family="'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive" font-size="15" fill="#1c2a6b">19/10</text>
+<line x1="20" y1="230" x2="380" y2="230" stroke="#c9d6f2" stroke-width="1"/>
+<text x="28" y="218" text-anchor="end" font-family="Georgia, serif" font-size="11" fill="#8a8aa0">4</text>
+<text x="46" y="218" font-family="'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive" font-size="15" fill="#1c2a6b">Candide</text>
+<text x="202.4" y="218" font-family="'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive" font-size="15" fill="#1c2a6b">M. Laurent</text>
+<text x="304.4" y="218" font-family="'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive" font-size="15" fill="#1c2a6b">22/10</text>
+<line x1="20" y1="268" x2="380" y2="268" stroke="#c9d6f2" stroke-width="1"/>
+<text x="28" y="256" text-anchor="end" font-family="Georgia, serif" font-size="11" fill="#8a8aa0">5</text>
+<text x="46" y="256" font-family="'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive" font-size="15" fill="#1c2a6b">Madame Bovary</text>
+<text x="202.4" y="256" font-family="'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive" font-size="15" fill="#1c2a6b">J. Michel</text>
+<text x="304.4" y="256" font-family="'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive" font-size="15" fill="#1c2a6b">26/10</text>
+</svg>

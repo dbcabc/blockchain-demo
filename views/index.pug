@@ -1,13 +1,38 @@
 extends layout
 
 block content
-  a(href='https://github.com/anders94/blockchain-demo/')
-    img.github-ribbon(src='/images/fork-me-on-github-ribbon.png', alt='Fork me on GitHub')
   .container
-    h1 Blockchain Demo
-    .embed-responsive.embed-responsive-16by9
-      iframe.embed-responsive-item(src='https://www.youtube.com/embed/_160oMzblY8')
-    br
-    p.pull-right by 
-      a(href='http://andersbrownworth.com/') Anders Brownworth 
-      | 1K3NvcuZzVTueHW1qhkG2Cm3viRkh2EXJp
+    section.xc-hero
+      span.xc-eyebrow XRPL Commons · Blockchain 101
+      h1 Blockchain Demo
+      p.xc-lead
+        | Une démonstration interactive pour comprendre, étape par étape, comment fonctionne une blockchain :
+        | du hash au registre distribué.
+      .xc-steps
+        a.xc-step(href='/registre')
+          span.xc-step-num 00
+          span.xc-step-title Registre
+        a.xc-step(href='/hash')
+          span.xc-step-num 01
+          span.xc-step-title #{__('Hash')}
+        a.xc-step(href='/block')
+          span.xc-step-num 02
+          span.xc-step-title #{__('Block')}
+        a.xc-step(href='/blockchain')
+          span.xc-step-num 03
+          span.xc-step-title #{__('Blockchain')}
+        a.xc-step(href='/distributed')
+          span.xc-step-num 04
+          span.xc-step-title #{__('Distributed')}
+        a.xc-step(href='/tokens')
+          span.xc-step-num 05
+          span.xc-step-title #{__('Tokens')}
+        a.xc-step(href='/coinbase')
+          span.xc-step-num 06
+          span.xc-step-title #{__('Coinbase')}
+    .xc-video
+      .embed-responsive.embed-responsive-16by9
+        iframe.embed-responsive-item(src='https://www.youtube.com/embed/_160oMzblY8', allowfullscreen)
+      p.xc-video-caption
+        | Vidéo originale : « Blockchain 101 » par 
+        a(href='http://andersbrownworth.com/', target='_blank', rel='noopener') Anders Brownworth

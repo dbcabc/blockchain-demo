@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="Journal des ventes">
+<rect width="400" height="300" fill="#fdfbf3"/>
+<text x="200.0" y="38" text-anchor="middle" font-family="Georgia, serif" font-size="20" font-weight="bold" fill="#070037">Journal des ventes</text>
+<text x="46" y="70" font-family="Georgia, serif" font-size="13" font-style="italic" fill="#0a4dc0">Date</text>
+<text x="127.6" y="70" font-family="Georgia, serif" font-size="13" font-style="italic" fill="#0a4dc0">Client</text>
+<text x="290.79999999999995" y="70" font-family="Georgia, serif" font-size="13" font-style="italic" fill="#0a4dc0">Montant</text>
+<line x1="20" y1="78" x2="380" y2="78" stroke="#070037" stroke-width="1.5"/>
+<line x1="121.6" y1="54" x2="121.6" y2="280" stroke="#ddcaff" stroke-width="1"/>
+<line x1="284.79999999999995" y1="54" x2="284.79999999999995" y2="280" stroke="#ddcaff" stroke-width="1"/>
+<line x1="34" y1="54" x2="34" y2="280" stroke="#e05a5a" stroke-width="1.2"/>
+<line x1="20" y1="116" x2="380" y2="116" stroke="#c9d6f2" stroke-width="1"/>
+<text x="28" y="104" text-anchor="end" font-family="Georgia, serif" font-size="11" fill="#8a8aa0">1</text>
+<text x="46" y="104" font-family="'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive" font-size="15" fill="#1c2a6b">04/05</text>
+<text x="127.6" y="104" font-family="'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive" font-size="15" fill="#1c2a6b">Boulangerie Roy</text>
+<text x="290.79999999999995" y="104" font-family="'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive" font-size="15" fill="#1c2a6b">42,50 €</text>
+<line x1="20" y1="154" x2="380" y2="154" stroke="#c9d6f2" stroke-width="1"/>
+<text x="28" y="142" text-anchor="end" font-family="Georgia, serif" font-size="11" fill="#8a8aa0">2</text>
+<text x="46" y="142" font-family="'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive" font-size="15" fill="#1c2a6b">04/05</text>
+<text x="127.6" y="142" font-family="'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive" font-size="15" fill="#1c2a6b">Mme Girard</text>
+<text x="290.79999999999995" y="142" font-family="'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive" font-size="15" fill="#1c2a6b">18,00 €</text>
+<line x1="20" y1="192" x2="380" y2="192" stroke="#c9d6f2" stroke-width="1"/>
+<text x="28" y="180" text-anchor="end" font-family="Georgia, serif" font-size="11" fill="#8a8aa0">3</text>
+<text x="46" y="180" font-family="'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive" font-size="15" fill="#1c2a6b">05/05</text>
+<text x="127.6" y="180" font-family="'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive" font-size="15" fill="#1c2a6b">Café du Port</text>
+<text x="290.79999999999995" y="180" font-family="'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive" font-size="15" fill="#1c2a6b">126,00 €</text>
+<line x1="20" y1="230" x2="380" y2="230" stroke="#c9d6f2" stroke-width="1"/>
+<text x="28" y="218" text-anchor="end" font-family="Georgia, serif" font-size="11" fill="#8a8aa0">4</text>
+<text x="46" y="218" font-family="'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive" font-size="15" fill="#1c2a6b">06/05</text>
+<text x="127.6" y="218" font-family="'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive" font-size="15" fill="#1c2a6b">M. Bonnet</text>
+<text x="290.79999999999995" y="218" font-family="'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive" font-size="15" fill="#1c2a6b">9,90 €</text>
+<line x1="20" y1="268" x2="380" y2="268" stroke="#c9d6f2" stroke-width="1"/>
+<text x="28" y="256" text-anchor="end" font-family="Georgia, serif" font-size="11" fill="#8a8aa0">5</text>
+<text x="46" y="256" font-family="'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive" font-size="15" fill="#1c2a6b">06/05</text>
+<text x="127.6" y="256" font-family="'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive" font-size="15" fill="#1c2a6b">Hôtel Central</text>
+<text x="290.79999999999995" y="256" font-family="'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive" font-size="15" fill="#1c2a6b">310,00 €</text>
+</svg>

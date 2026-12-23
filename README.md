@@ -1,5 +1,8 @@
-# Blockchain Demo
-A web-based demonstration of blockchain concepts.
+# Blockchain Demo · XRPL Commons
+A web-based demonstration of blockchain concepts, restyled with the XRPL Commons visual identity
+(theme in `public/stylesheets/xrpl-commons.css`, brand assets in `public/images/brand/`).
+
+Based on the open source demo by Anders Brownworth: https://github.com/anders94/blockchain-demo (MIT).
 
 [![Blockchain 101 - Demo](https://img.youtube.com/vi/_160oMzblY8/0.jpg)](https://www.youtube.com/watch?v=_160oMzblY8)
 
