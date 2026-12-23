@@ -9,7 +9,7 @@ var http = require('http');
 var path = require('path');
 var app = require('../app');
 
-var pages = ['index', 'registre', 'hash', 'block', 'blockchain', 'distributed'];
+var pages = ['index', 'registre', 'hash', 'block', 'blockchain', 'distributed', 'cryptographie'];
 var base = (process.env.BASE_PATH || '').replace(/\/+$/, '');
 var out = path.resolve(process.argv[2] || 'dist');
 

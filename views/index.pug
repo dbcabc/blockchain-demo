@@ -7,7 +7,7 @@ block content
       h1 Blockchain Demo
       p.xc-lead
         | Une démonstration interactive pour comprendre, étape par étape, comment fonctionne une blockchain :
-        | du cahier de comptes au registre distribué.
+        | du cahier de comptes au registre distribué, et comment la cryptographie le protège.
       ol.xc-steps
         li
           a.xc-step(href='/registre')
@@ -38,5 +38,11 @@ block content
             span.xc-step-num 5
             span.xc-step-title #{__('Distributed')}
             span.xc-step-text Une copie sur chaque ordinateur : celle qui est falsifiée est rejetée.
+            span.xc-step-arrow(aria-hidden='true') →
+        li
+          a.xc-step(href='/cryptographie')
+            span.xc-step-num 6
+            span.xc-step-title Cryptographie
+            span.xc-step-text Garder un message secret, prouver qui l’a écrit, et se préparer à l’ordinateur quantique.
             span.xc-step-arrow(aria-hidden='true') →
         //- /tokens and /coinbase still exist, hidden from the navigation for now

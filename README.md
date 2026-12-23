@@ -1,12 +1,12 @@
 # Blockchain Demo · XRPL Commons
 
-Une démonstration interactive pour comprendre, étape par étape, comment fonctionne une blockchain : du cahier de comptes au registre distribué. Tout se passe dans le navigateur. On modifie une donnée, et on voit aussitôt ce que cela change.
+Une démonstration interactive pour comprendre, étape par étape, comment fonctionne une blockchain : du cahier de comptes au registre distribué, et comment la cryptographie le protège. Tout se passe dans le navigateur. On modifie une donnée, et on voit aussitôt ce que cela change.
 
 **[Essayer la démo en ligne](https://dbcabc.github.io/blockchain-demo/)**
 
 Ce projet s'appuie sur la démo open source d'[Anders Brownworth](https://github.com/anders94/blockchain-demo).
 
-![Page d'accueil de la démo, avec la liste des cinq étapes](docs/captures/accueil.png)
+![Page d'accueil de la démo, avec la liste des six étapes](docs/captures/accueil.png)
 
 ## Le parcours
 
@@ -39,6 +39,12 @@ Chaque bloc recopie le hash du bloc précédent. Si on en modifie un, sa chaîne
 Quatre ordinateurs gardent chacun leur copie de la chaîne. Celle qui est falsifiée ressort en rouge. Même minée à nouveau, elle reste rejetée, car elle est différente des autres.
 
 ![Quatre copies côte à côte, celle de l'ordinateur B est rejetée](docs/captures/distributed.png)
+
+### 6. Cryptographie
+
+Des méthodes historiques, de la scytale à Enigma, puis la clé publique et la clé privée en animation. Des formulaires permettent de chiffrer un message et de signer une transaction avec de vraies clés, créées dans le navigateur. La page se termine par les enjeux post-quantiques.
+
+![Bob ouvre le coffre avec sa clé privée](docs/captures/cryptographie.png)
 
 ## Lancer la démo
 

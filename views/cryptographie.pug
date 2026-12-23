@@ -1,0 +1,308 @@
+extends layout
+
+block content
+  style.
+    .xc-ledger-section { margin: 48px 0; }
+    .xc-ledger-section h2 { font-size: 26px; margin-bottom: 12px; }
+    .xc-ledger-section > p { max-width: 760px; font-size: 16px; line-height: 1.6; }
+    .xc-hint { display: inline-block; background: var(--c-yellow); border: 1px solid var(--c-navy); border-radius: var(--radius); padding: 6px 12px; margin: 6px 0 16px; font-size: 14px; }
+
+  .container
+    span.xc-eyebrow Étape 6
+    h1 Cryptographie
+    p.xc-crypto-intro
+      | La <strong>cryptographie</strong>, c’est l’ensemble des techniques qui protègent un message.
+      | Elle permet de le garder secret, mais aussi de prouver qui l’a écrit.
+      | On l’utilise tous les jours sans la voir : pour payer en ligne, envoyer un message ou ouvrir le site de sa banque.
+
+    //- 1. Histoire
+    section.xc-ledger-section#histoire
+      h2 1. Des messages secrets depuis l’Antiquité
+      p
+        | On cherche depuis très longtemps à cacher ce que l’on écrit. Voici le même mot, transformé par six méthodes.
+        | <strong>Chiffrer</strong> rend un message illisible sans la clé. <strong>Encoder</strong> le change seulement de forme,
+        | et tout le monde peut revenir en arrière.
+      .ch-bar
+        label
+          span Ton mot (8 lettres au plus)
+          input.form-control.ch-input(type='text', value='BONJOUR', maxlength='8', autocomplete='off', spellcheck='false')
+        .ch-word(aria-hidden='true')
+      .ch-grid
+        article.ch-card(data-method='scytale')
+          .ch-drawing
+          .ch-body
+            span.ch-when Sparte, Antiquité
+            h3 La scytale
+            p.ch-how Mélanger les lettres
+            p On écrit sur une bande enroulée autour d’un bâton. Déroulée, la bande est illisible. Il faut un bâton de la même épaisseur pour la relire.
+            .ch-out(aria-label='Résultat')
+        article.ch-card(data-method='polybe')
+          .ch-drawing
+          .ch-body
+            span.ch-when Grèce antique
+            h3 Le carré de Polybe
+            p.ch-how Remplacer par des chiffres
+            p Chaque lettre devient deux chiffres : sa ligne, puis sa colonne. On pouvait ainsi transmettre un message avec des torches.
+            .ch-out(aria-label='Résultat')
+        article.ch-card(data-method='cesar')
+          .ch-drawing
+          .ch-body
+            span.ch-when Rome antique
+            h3 Le chiffre de César
+            p.ch-how Décaler l’alphabet
+            p Chaque lettre est remplacée par celle qui se trouve trois places plus loin. Tu vas l’essayer juste après.
+            .ch-out(aria-label='Résultat')
+        article.ch-card(data-method='vigenere')
+          .ch-drawing
+          .ch-body
+            span.ch-when Renaissance
+            h3 Le chiffre de Vigenère
+            p.ch-how Un mot comme clé
+            p Le décalage change à chaque lettre, selon un mot secret, ici « CLE ». Il a résisté environ trois siècles.
+            .ch-out(aria-label='Résultat')
+        article.ch-card(data-method='morse')
+          .ch-drawing
+          .ch-body
+            span.ch-when XIXe siècle
+            h3 Le code Morse
+            p.ch-how Un code, pas un secret
+            p Le Morse transforme les lettres pour les transmettre, pas pour les cacher : tout le monde connaît la table. C’est un encodage.
+            .ch-out(aria-label='Résultat')
+        article.ch-card(data-method='enigma')
+          .ch-drawing
+          .ch-body
+            span.ch-when Seconde Guerre mondiale
+            h3 Enigma
+            p.ch-how Une machine à chiffrer
+            p Des roues tournent à chaque lettre, donc la clé change sans arrêt. Des mathématiciens polonais, puis britanniques avec Alan Turing, ont réussi à la percer.
+            .ch-out(aria-label='Résultat')
+
+    //- 2. Une seule clé, partagée
+    section.xc-ledger-section#le-message-secret
+      h2 2. Une seule clé pour deux
+      p
+        | Reprenons la méthode attribuée à Jules César. Alice et Bob utilisent la même clé, l’une pour chiffrer, l’autre pour déchiffrer.
+        | On parle de chiffrement <strong>symétrique</strong>.
+      span.xc-hint Écris ton propre message, choisis une clé, puis avance étape par étape.
+      .p2b.sm
+        .sm-inputs
+          label
+            span Ton message
+            input.form-control.sm-message(type='text', value='SALUT BOB', maxlength='12', autocomplete='off', spellcheck='false')
+          label
+            span La clé : 
+              b.sm-key-value 3
+            input.sm-key-input(type='range', min='1', max='25', value='3')
+        .p2b-scene
+        .p2b-bar
+          p.p2b-caption(aria-live='polite')
+            strong
+            span
+          .p2b-controls
+            .p2b-dots
+            button.btn.btn-default.p2b-prev(type='button') Précédent
+            button.btn.btn-primary.p2b-next(type='button') Suivant
+
+    //- 3. Deux clés
+    section.xc-ledger-section#deux-cles
+      h2 3. Clé publique, clé privée
+      p
+        | Comment partager un secret avec quelqu’un que l’on n’a jamais rencontré ? L’idée date des années 1970 :
+        | au lieu d’une seule clé, chacun en a deux. On parle de chiffrement <strong>asymétrique</strong>.
+      .p2b.pk
+        .p2b-scene
+        .p2b-bar
+          p.p2b-caption(aria-live='polite')
+            strong
+            span
+          .p2b-controls
+            .p2b-dots
+            button.btn.btn-default.p2b-prev(type='button') Précédent
+            button.btn.btn-primary.p2b-next(type='button') Suivant
+
+    //- 4. Formulaires
+    section.xc-ledger-section#a-toi-de-jouer
+      h2 4. À toi de jouer
+      p
+        | Ici, tout est réel : ton navigateur fabrique de vraies clés et fait de vrais calculs.
+        | Rien n’est envoyé sur Internet. Le motif coloré est dessiné à partir de la clé, pour la reconnaître d’un coup d’œil.
+
+      .cf#chiffrer
+        h3 Garder un message secret
+        form
+          .cf-step
+            span.cf-num 1
+            h4 La clé publique de Bob
+            .cf-key
+              span.xc-print(aria-hidden='true')
+              code création…
+            p Tout le monde peut la voir.
+            button.btn.btn-default.cf-new(type='button') Créer d’autres clés
+          .cf-step
+            span.cf-num 2
+            h4 Alice écrit à Bob
+            input.form-control.cf-message(type='text', value='Rendez-vous à midi', maxlength='60', aria-label='Message pour Bob', autocomplete='off')
+            button.btn.btn-primary.cf-encrypt(type='submit', disabled) Chiffrer
+          .cf-step
+            span.cf-num 3
+            h4 Ce qui voyage sur la ligne
+            .cf-sent Rien n’a encore été envoyé.
+          .cf-step
+            span.cf-num 4
+            h4 Qui peut l’ouvrir ?
+            .cf-buttons
+              button.btn.btn-primary.cf-open(type='button', data-who='bob', disabled) Clé privée de Bob
+              button.btn.btn-default.cf-open(type='button', data-who='eve', disabled) Clé privée d’Ève
+            .cf-result(aria-live='polite')
+        p.cf-note Chiffre deux fois le même message : le résultat change à chaque fois, car une part de hasard y est ajoutée. Ève ne peut donc même pas savoir que c’est le même.
+
+      .cf#signer
+        h3 Signer une transaction
+        p.cf-lead
+          | Les deux clés servent aussi dans l’autre sens. Alice signe avec sa clé <strong>privée</strong>,
+          | et tout le monde peut vérifier avec sa clé <strong>publique</strong>.
+        form
+          .cf-step
+            span.cf-num 1
+            h4 La clé publique d’Alice
+            .cf-key
+              span.xc-print(aria-hidden='true')
+              code création…
+            p Elle sert à vérifier ses signatures.
+          .cf-step
+            span.cf-num 2
+            h4 La transaction
+            .cf-tx
+              label
+                span De
+                input.form-control.cf-field(type='text', value='Alice', maxlength='20', autocomplete='off')
+              label
+                span À
+                input.form-control.cf-field(type='text', value='Bob', maxlength='20', autocomplete='off')
+              label
+                span Montant (€)
+                input.form-control.cf-field(type='text', value='20', maxlength='12', autocomplete='off')
+            button.btn.btn-primary.cf-sign(type='submit', disabled) Signer avec la clé privée d’Alice
+          .cf-step
+            span.cf-num 3
+            h4 La signature
+            .cf-sent Pas encore signée.
+            p.cf-signer
+          .cf-step
+            span.cf-num 4
+            h4 Vérifier
+            p Tout le monde peut le faire : Bob, toi, ou chaque ordinateur du réseau.
+            button.btn.btn-primary.cf-verify(type='button', disabled) Vérifier la signature
+            .cf-result(aria-live='polite')
+
+        .cv
+          h4 Que veut dire « vérifier » ?
+          p.cf-lead
+            | Vérifier, c’est poser une question : <strong>ces trois éléments vont-ils ensemble ?</strong>
+            | Un calcul répond par oui ou par non. Il n’a jamais besoin de la clé privée d’Alice.
+          .cv-scene
+            .cv-inputs
+              .cv-in
+                span La transaction
+                b.cv-transaction
+              .cv-in
+                span La signature
+                b.cv-signature pas encore faite
+              .cv-in
+                span La clé publique d’Alice
+                b.cv-key
+            .cv-arrow(aria-hidden='true') →
+            .cv-machine
+              svg(viewBox='0 0 100 70', aria-hidden='true')
+                g.cv-gear
+                  circle(cx='36', cy='38', r='17', fill='none', stroke='#070037', stroke-width='9', stroke-dasharray='7 6.35')
+                  circle.sm-line(cx='36', cy='38', r='15', fill='#ffe45c')
+                  circle(cx='36', cy='38', r='4', fill='#070037')
+                g.cv-gear.cv-gear-2
+                  circle(cx='69', cy='27', r='12', fill='none', stroke='#070037', stroke-width='8', stroke-dasharray='5 4.42')
+                  circle.sm-line(cx='69', cy='27', r='10', fill='#ddcaff')
+                  circle(cx='69', cy='27', r='3', fill='#070037')
+              span Le calcul
+            .cv-arrow(aria-hidden='true') →
+            .cv-answer(aria-hidden='true') ?
+          .cv-cases
+            span Regarde trois cas :
+            button.btn.btn-default.cv-case(type='button', data-case='honest', disabled) Alice signe
+            button.btn.btn-default.cv-case(type='button', data-case='changed', disabled) Quelqu’un change le montant
+            button.btn.btn-default.cv-case(type='button', data-case='eve', disabled) Ève signe à la place d’Alice
+          .cv-facts
+            div
+              strong Un « oui » prouve deux choses
+              ul
+                li La signature a été faite avec la clé privée d’Alice.
+                li La transaction n’a pas changé d’une seule lettre depuis.
+            div
+              strong Il ne dit pas tout
+              ul
+                li Il ne dit pas si Alice a assez d’argent : le réseau le contrôle à part.
+                li Si quelqu’un vole la clé privée d’Alice, sa signature sera acceptée aussi. C’est pour cela qu’il faut bien la protéger.
+          p.cf-note
+            | C’est un peu comme comparer une signature au modèle déposé à la banque. Mais ici, la signature dépend aussi du texte signé :
+            | on ne peut pas la recopier sur une autre transaction.
+
+        p.cf-note
+          | <strong>Le lien avec la blockchain :</strong> c’est ainsi que l’on prouve qu’une transaction vient bien du propriétaire du compte.
+          | Attention, signer n’est pas cacher : sur la plupart des blockchains, les transactions sont lisibles par tous.
+
+    //- 5. Post-quantique
+    section.xc-ledger-section#post-quantique
+      h2 5. Et avec un ordinateur quantique ?
+      p
+        | La clé publique et la clé privée sont liées par un calcul facile à faire dans un sens, et presque impossible à refaire dans l’autre.
+        | Un ordinateur quantique assez puissant pourrait changer cela.
+      .p2b.qt
+        .p2b-scene
+        .p2b-bar
+          p.p2b-caption(aria-live='polite')
+            strong
+            span
+          .p2b-controls
+            .p2b-dots
+            button.btn.btn-default.p2b-prev(type='button') Précédent
+            button.btn.btn-primary.p2b-next(type='button') Suivant
+
+      h3.pq-title Ce qui change, ce qui tient
+      .pq-grid.pq-two
+        .pq-card.pq-risk
+          strong Menacé
+          p Les clés publiques et privées d’aujourd’hui : les échanges de clés sur Internet et les signatures, y compris celles des blockchains.
+        .pq-card.pq-safe
+          strong Bien plus solide
+          p Le hash et le chiffrement à une seule clé. Un ordinateur quantique les affaiblit un peu, et une clé assez longue suffit à compenser.
+
+      h3.pq-title Comment s’en protéger
+      .pq-grid
+        .pq-card
+          span.cf-num 1
+          strong Changer de cadenas
+          p Des méthodes conçues pour résister sont déjà prêtes. L’institut américain des normes, le <a href="https://csrc.nist.gov/projects/post-quantum-cryptography" target="_blank" rel="noopener">NIST</a>, a publié les trois premières en 2024.
+        .pq-card
+          span.cf-num 2
+          strong Mettre deux cadenas
+          p On ferme avec l’ancien et le nouveau à la fois : il faudrait casser les deux. La plupart des grands navigateurs le font déjà avec les sites compatibles.
+        .pq-card
+          span.cf-num 3
+          strong Commencer maintenant
+          p Remplacer toutes les clés prend des années. Le NIST prévoit de déconseiller les anciennes méthodes après 2030 et de ne plus les autoriser après 2035.
+        .pq-card
+          span.cf-num 4
+          strong Et les blockchains ?
+          p Chaque compte devra passer à une nouvelle clé, avec des signatures plus lourdes. Le XRP Ledger <a href="https://coinmarketcap.com/academy/article/xrp-ledger-post-quantum-alphanet-drill" target="_blank" rel="noopener">a testé ce changement</a> sur un réseau d’essai en décembre 2026.
+
+  script(src='/javascripts/fingerprint.js')
+  script(src='/javascripts/crypto-common.js')
+  script(src='/javascripts/crypto-history.js')
+  script(src='/javascripts/secret-message.js')
+  script(src='/javascripts/two-keys.js')
+  script(src='/javascripts/crypto-forms.js')
+  script.
+    setupHistory($('#histoire')[0]);
+    setupSecretMessage($('.sm')[0]);
+    setupTwoKeys($('.pk')[0]);
+    setupCryptoForms($('#chiffrer')[0], $('#signer')[0]);
+    setupQuantum($('.qt')[0]);
