@@ -2,6 +2,8 @@
 
 Une démonstration interactive pour comprendre, étape par étape, comment fonctionne une blockchain : du cahier de comptes au registre distribué. Tout se passe dans le navigateur. On modifie une donnée, et on voit aussitôt ce que cela change.
 
+**[Essayer la démo en ligne](https://dbcabc.github.io/blockchain-demo/)**
+
 Ce projet s'appuie sur la démo open source d'[Anders Brownworth](https://github.com/anders94/blockchain-demo).
 
 ![Page d'accueil de la démo, avec la liste des cinq étapes](docs/captures/accueil.png)
