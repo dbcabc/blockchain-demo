@@ -471,34 +471,36 @@ textarea.form-control { height: auto; }
 .p2b-page-number { opacity: 0; transition: opacity .5s .5s; }
 .p2b-from-2 .p2b-page-number { opacity: 1; }
 
-/* the seal falls on the page, then its ring becomes the square of the fingerprint */
+/* the seals are applied in order: a page first receives the copy of the seal before it,
+   and only then its own seal, which depends on that copy (steps 3, 4 and 5).
+   A seal falls on its page; at the end its ring becomes the square of the fingerprint */
 .p2b-seal-ring { fill: #fff; stroke: #b3261e; stroke-width: 4; rx: 50%; transition: rx .7s, stroke .7s, stroke-width .7s; }
 .p2b-seal { opacity: 0; transform: scale(2); transform-origin: 68px 275px; transition: transform .45s cubic-bezier(.4, 0, .6, 1), opacity .25s; }
-.p2b-from-3 .p2b-seal { opacity: 1; transform: none; }
-.p2b-from-3 .p2b-page-2 .p2b-seal { transition-delay: .3s; }
-.p2b-from-3 .p2b-page-3 .p2b-seal { transition-delay: .6s; }
+.p2b-from-3 .p2b-page-1 .p2b-seal, .p2b-from-4 .p2b-page-2 .p2b-seal, .p2b-from-5 .p2b-page-3 .p2b-seal { opacity: 1; transform: none; }
+.p2b-from-4 .p2b-page-2 .p2b-seal, .p2b-from-5 .p2b-page-3 .p2b-seal { transition-delay: 1.9s; }
 .p2b-paper { transition: opacity .6s; }
 .p2b-paper.p2b-seal-name, .p2b-paper.p2b-copy-name { opacity: 0; }
-.p2b-from-3 .p2b-seal-name { opacity: 1; transition-delay: .5s; }
+.p2b-from-3 .p2b-page-1 .p2b-seal-name { opacity: 1; transition-delay: .5s; }
+.p2b-from-4 .p2b-page-2 .p2b-seal-name, .p2b-from-5 .p2b-page-3 .p2b-seal-name { opacity: 1; transition-delay: 2.4s; }
 .p2b-copy { opacity: 0; transform: translate(-380px, 70px); transition: transform 1s cubic-bezier(.5, 0, .2, 1), opacity .2s; }
-.p2b-from-4 .p2b-copy { opacity: 1; transform: none; }
-.p2b-from-4 .p2b-copy-name { opacity: 1; transition-delay: .9s; }
+.p2b-from-4 .p2b-copy-2, .p2b-from-5 .p2b-copy-3 { opacity: 1; transform: none; }
+.p2b-from-4 .p2b-copy-name-2, .p2b-from-5 .p2b-copy-name-3 { opacity: 1; transition-delay: .9s; }
 .p2b-thread { fill: none; stroke: #b3261e; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset .8s, opacity .4s; }
-.p2b-from-4 .p2b-thread { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset .8s .6s, opacity .1s .6s; }
+.p2b-from-4 .p2b-thread-2, .p2b-from-5 .p2b-thread-3 { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset .8s .6s, opacity .1s .6s; }
 
 .p2b-digital { opacity: 0; transition: opacity .6s; }
-.p2b-from-5 .p2b-digital { opacity: 1; transition-delay: .3s; }
+.p2b-from-6 .p2b-digital { opacity: 1; transition-delay: .3s; }
 .p2b .p2b-link-outline, .p2b .p2b-link-fill { fill: none; stroke-linecap: round; }
 .p2b-link-outline { stroke: var(--c-navy); stroke-width: 9; }
 .p2b-link-fill { stroke-width: 5; }
 .p2b-link-1 { stroke: #ffe45c; }
 .p2b-link-2 { stroke: #c9a8ff; }
-.p2b-from-5 .p2b-paper, .p2b-from-5 .p2b-paper .p2b-page-number,
-.p2b-from-5 .p2b-paper.p2b-seal-name, .p2b-from-5 .p2b-paper.p2b-copy-name { opacity: 0; transition-delay: 0s; }
-.p2b-from-5 .p2b-thread { opacity: 0; transition: opacity .3s; }
-.p2b-from-5 .p2b-sheet { fill: var(--c-mint); rx: 16px; }
-.p2b-from-5 .p2b-shadow { opacity: 1; rx: 16px; }
-.p2b-from-5 .p2b-seal-ring { stroke: var(--c-navy); stroke-width: 1.5; rx: 8px; }
+.p2b-from-6 .p2b-paper, .p2b-from-6 .p2b-paper .p2b-page-number,
+.p2b-from-6 .p2b-page .p2b-paper.p2b-seal-name, .p2b-from-6 .p2b-paper.p2b-copy-name { opacity: 0; transition-delay: 0s; }
+.p2b-from-6 .p2b-thread.p2b-thread { opacity: 0; transition: opacity .3s; }
+.p2b-from-6 .p2b-sheet { fill: var(--c-mint); rx: 16px; }
+.p2b-from-6 .p2b-shadow { opacity: 1; rx: 16px; }
+.p2b-from-6 .p2b-seal-ring { stroke: var(--c-navy); stroke-width: 1.5; rx: 8px; }
 @media (prefers-reduced-motion: reduce) { .p2b *, .p2b { transition: none !important; } }
 
 /* ---------- Home ---------- */
