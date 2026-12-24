@@ -3,44 +3,238 @@ extends layout
 block content
   .container
     h1 #{__('Block')}
-    .well#block1chain1well
-      form.form-horizontal
+    p.mn-intro
+      | Un <strong>bloc</strong> regroupe des données, par exemple des paiements. Son hash est calculé à partir de tout ce qu’il contient.
+      | Pour être accepté, ce hash doit commencer par quatre zéros. Trouver comment y arriver, c’est <strong>miner</strong>.
 
-        .form-group
-          label.col-sm-2.control-label(for='block1chain1number') #{__('Block')}:
-          .col-sm-10
-            .input-group
-              span.input-group-addon #
-              input#block1chain1number.form-control(type='number', value='1')
+    section.mn-section#l-idee
+      h2 L’idée en quatre dessins
+      .mn-manual
+        figure
+          img(src='/images/block/1-remplir.svg', alt='Une personne dépose des feuilles dans une boîte')
+          figcaption
+            strong 1. Remplir
+            | On range des données dans un bloc.
+        figure
+          img(src='/images/block/2-lancer.svg', alt='La personne lance quatre dés, qui donnent 7, c, 0 et 3')
+          figcaption
+            strong 2. Lancer
+            | On calcule le hash. Son début est aussi imprévisible que quatre dés.
+        figure
+          img(src='/images/block/3-recommencer.svg', alt='Deux lancers perdants de suite, reliés par des flèches qui tournent en boucle')
+          figcaption
+            strong 3. Recommencer
+            | Pas quatre zéros ? On change le nonce et on relance.
+        figure
+          img(src='/images/block/4-sceller.svg', alt='Quatre dés sur zéro, puis la boîte fermée par un sceau')
+          figcaption
+            strong 4. Sceller
+            | Quatre zéros : le bloc est validé.
 
-        .form-group
-          label.col-sm-2.control-label(for='block1chain1nonce') #{__('Nonce')}:
-          .col-sm-10
-             input#block1chain1nonce.form-control(type='text', value='72608')
+    section.mn-section#mine-a-la-main
+      h2 Mine à la main
+      p
+        | Miner ressemble à un jeu de dés. Les données ne bougent pas : on change seulement le <strong>nonce</strong>, un simple nombre,
+        | et chaque nonce donne un hash imprévisible. Ses quatre premiers caractères sont tes quatre dés.
+      .mh
+        .mh-top
+          .mh-block
+            dl
+              dt Bloc
+              dd 1
+              dt Données
+              dd.mh-data Alice paie 20 € à Bob
+              dt Nonce
+              dd.mh-nonce ?
+              dt Hash
+              dd.mh-hash
+          .mh-play
+            .xc-stamp.mh-stamp(aria-hidden='true') Validé
+            .mh-dice(aria-hidden='true')
+              each i in [1, 2, 3, 4]
+                .mh-die
+                  svg(viewBox='0 0 84 92')
+                    path.mh-shape(d='M42 3 L80 25 L80 67 L42 89 L4 67 L4 25 Z')
+                    path(d='M42 3 L42 17 M80 25 L68 32 M80 67 L68 60 M42 89 L42 75 M4 67 L16 60 M4 25 L16 32 M42 17 L68 32 L68 60 L42 75 L16 60 L16 32 Z')
+                  b ?
+            p.mh-legend Chaque dé a 16 faces : les chiffres de 0 à 9, puis les lettres de a à f.
+            ul.mh-log
+        .mh-bar
+          p.mh-say(role='status')
+            strong
+            span
+          .mh-tries
+            | Essais : 
+            b.mh-count 0
+          .mh-buttons
+            button.btn.btn-primary.mh-next(type='button') Essayer le nonce suivant
+            button.btn.btn-default.mh-auto(type='button') Laisser l’ordinateur continuer
+            button.btn.btn-default.mh-again(type='button') Recommencer
 
-        .form-group
-          label.col-sm-2.control-label(for='block1chain1data') #{__('Data')}:
-          .col-sm-10
-            textarea#block1chain1data.form-control(rows='10')
+    section.mn-section#regle-la-difficulte
+      h2 Règle la difficulté
+      p
+        | Demander un zéro de plus, c’est ajouter un dé à 16 faces : il faut en moyenne <strong>16 fois plus d’essais</strong>.
+        | Choisis un nombre de zéros, puis mine plusieurs blocs. Le hasard joue : on trouve parfois bien avant la moyenne, parfois bien après.
+      .md
+        .md-set
+          label(for='md-slider')
+            span Zéros demandés
+            span.md-level
+          input#md-slider.md-slider(type='range', min='1', max='5', step='1', value='3', autocomplete='off')
+          .md-target(aria-hidden='true')
+            each i in [1, 2, 3, 4, 5]
+              span.md-slot
+          button.btn.btn-primary.md-mine(type='button') Miner un bloc
+          p.md-say
+          ul.md-log
+            li.md-empty Tes blocs minés s’afficheront ici.
+        .md-cost
+          .md-squares
+          .md-text
+            span.md-average
+            | essais en moyenne
+            p.md-times
+            p La surface de chaque carré représente ce nombre d’essais, de 1 à 5 zéros.
 
-        #state.form-group
-          label.col-sm-2.control-label(for='block1chain1hash') #{__('Hash')}:
-          .col-sm-10
-            input#block1chain1hash.form-control(type='text', disabled)
+    section.mn-section#qui-choisit
+      h2 Qui choisit le nombre de zéros ?
+      p
+        | Personne en particulier : <strong>c’est une règle du programme</strong>, que chaque ordinateur du réseau applique de son côté.
+        | Bitcoin vise un bloc toutes les 10 minutes en moyenne. Tous les 2 016 blocs, soit environ deux semaines, il compare le temps réel à cet objectif.
+        | Blocs trop rapides : la difficulté monte. Blocs trop lents : elle baisse.
+      .mr
+        .mr-chart
+          .mr-title
+            | Temps moyen pour trouver un bloc, à chaque période de 2 016 blocs
+            span.mr-key Objectif : 10 min
+          .mr-plot
+            .mr-goal
+            ol.mr-bars
+        .mr-side
+          dl
+            dt Puissance des mineurs
+            dd.mr-power
+            dt Prochaine difficulté
+            dd.mr-difficulty
+            dt Le hash devra être plus petit que
+            dd.mr-limit
+          p.mr-more
+            | Le réseau ne compte pas vraiment les zéros : il fixe une <strong>limite</strong>. Plus elle est basse, plus il faut de zéros au début du hash.
+            | Il peut ainsi régler la difficulté finement, sans la multiplier par 16 d’un coup.
+        .mh-bar
+          p.mh-say(role='status')
+            strong
+            span
+          .mh-buttons
+            button.btn.btn-primary.mr-go(type='button', data-factor='2') Deux fois plus de mineurs
+            button.btn.btn-default.mr-go(type='button', data-factor='1') Autant de mineurs
+            button.btn.btn-default.mr-go(type='button', data-factor='0.5') Deux fois moins
+            button.btn.btn-default.mr-again(type='button') Recommencer
+      p.mn-note
+        | En vrai, sur Bitcoin, il faut au moins 19 zéros (décembre 2026). Un réglage ne peut pas multiplier ni diviser la difficulté par plus de 4.
+        | D’autres blockchains ont leurs propres règles, et certaines ajustent à chaque bloc.
 
-        .form-group
-          .col-sm-2
-            i.icon-spinner.icon-spin.icon-large
-          .col-sm-10
-            button#block1chain1mineButton.btn.btn-primary.ladda-button(data-style='expand-right')
-              span.ladda-label #{__('Mine')}
+    section.mn-section#essaie-de-tricher
+      h2 Essaie de tricher
+      p
+        | Ce bloc est déjà miné. Que se passe-t-il si Alice veut faire croire qu’elle a payé <strong>90 € au lieu de 20 €</strong> ?
+      .mh.mt
+        .mh-top
+          .mh-block
+            dl
+              dt Données
+              dd.mt-data
+              dt Nonce
+              dd.mh-nonce
+              dt Hash
+              dd.mh-hash
+          .mh-play
+            .mt-seal(aria-hidden='true')
+              span.mt-half Validé
+              span.mt-half Validé
+            .mt-counts
+              div
+                span Pour miner ce bloc
+                b.mt-mined
+                span essais
+              div
+                span Pour le vérifier
+                b 1
+                span calcul
+            p.mh-legend.mt-check
+        .mh-bar
+          p.mh-say(role='status')
+            strong
+            span
+          .mh-buttons
+            button.btn.btn-primary.mt-cheat(type='button') Changer 20 € en 90 €
+            button.btn.btn-default.mt-mine(type='button') Miner à nouveau
+            button.btn.btn-default.mh-again(type='button') Remettre 20 €
 
+    section.mn-section#a-quoi-ca-sert
+      h2 À quoi ça sert ?
+      .mn-cards
+        article
+          h3 Rendre la triche coûteuse
+          p
+            | Modifier un ancien bloc oblige à le miner à nouveau, puis tous ceux qui le suivent, plus vite que le reste du réseau.
+            | <a href="/blockchain">Voir la chaîne se rompre</a>
+        article
+          h3 Payer ceux qui travaillent
+          p Miner consomme beaucoup d’électricité. Sur Bitcoin, celui qui trouve le bon nonce reçoit de nouveaux bitcoins et les frais des transactions du bloc.
+        article
+          h3 Miner n’est pas obligatoire
+          p
+            | Le XRP Ledger ne mine pas. Des serveurs, les validateurs, se mettent d’accord sur chaque nouveau registre en quelques secondes.
+            | <a href="https://xrpl.org/docs/concepts/consensus-protocol" target="_blank" rel="noopener">Son consensus, sur xrpl.org</a>
+
+    section.mn-section#bloc-libre
+      h2 Bloc libre
+      p Écris ce que tu veux dans ce bloc. Dès que tu modifies quelque chose, il n’est plus valide : il faut le miner à nouveau.
+      .xc-chain
+        .well#block1chain1well
+          form.form-horizontal
+
+            .form-group
+              label.col-sm-2.control-label(for='block1chain1number') #{__('Block')}:
+              .col-sm-10
+                .input-group
+                  span.input-group-addon #
+                  input#block1chain1number.form-control(type='number', value='1')
+
+            .form-group
+              label.col-sm-2.control-label(for='block1chain1nonce') #{__('Nonce')}:
+              .col-sm-10
+                 input#block1chain1nonce.form-control(type='text', value='72608')
+
+            .form-group
+              label.col-sm-2.control-label(for='block1chain1data') #{__('Data')}:
+              .col-sm-10
+                textarea#block1chain1data.form-control(rows='10')
+
+            #state.form-group
+              label.col-sm-2.control-label(for='block1chain1hash') #{__('Hash')}:
+              .col-sm-10
+                input#block1chain1hash.form-control(type='text', disabled)
+
+            .form-group
+              .col-sm-2
+                i.icon-spinner.icon-spin.icon-large
+              .col-sm-10
+                button#block1chain1mineButton.btn.btn-primary.ladda-button(data-style='expand-right')
+                  span.ladda-label #{__('Mine')}
+
+  script(src='/javascripts/fingerprint.js')
+  script(src='/javascripts/mining.js')
+  script(src='/javascripts/mining-demo.js')
   script.
+    // a single block here: there is no next block to update
+    function updateChain(block, chain) { updateHash(block, chain); }
+
     $(function() {
-      $('#block1chain1number').bind('input propertychange', function() { updateHash(1, 1); });
-      $('#block1chain1nonce').bind('input propertychange', function() { updateHash(1, 1); });
-      $('#block1chain1data').bind('input propertychange', function() { updateHash(1, 1); });
-      mineButtonAnimation(1, 1);
+      setupMining(1, 1);
+      $('#block1chain1number, #block1chain1nonce, #block1chain1data').bind('input propertychange', function() { updateHash(1, 1); });
       updateHash(1, 1);
     });
 
@@ -48,16 +242,4 @@ block content
       return $('#block'+block+'chain'+chain+'number').val() +
              $('#block'+block+'chain'+chain+'nonce').val() +
              $('#block'+block+'chain'+chain+'data').val();
-    }
-
-    function mineButtonAnimation(block, chain) {
-      $('#block'+block+'chain'+chain+'mineButton').click(function(e) {
-          e.preventDefault();
-          var l = Ladda.create(this);
-          l.start();
-          setTimeout(function() {
-              mine(block, chain, false);
-              l.stop();
-            }, 250); // give UI time to update
-        });
     }

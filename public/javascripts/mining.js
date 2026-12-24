@@ -56,7 +56,7 @@
     }
 
     var before = get(block, chain, 'number').val();
-    var after = get(block, chain, 'data').val() + get(block, chain, 'previous').val();
+    var after = get(block, chain, 'data').val() + (get(block, chain, 'previous').val() || '');   // no "Prev" on the Block page
     var nonce = -1, started = performance.now();
     running = {block: block, chain: chain};
     $('.xc-chain .ladda-button').prop('disabled', true);
